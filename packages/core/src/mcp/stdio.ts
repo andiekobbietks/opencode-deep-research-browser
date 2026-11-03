@@ -181,8 +181,11 @@ export const make = Effect.fnUntraced(function* (options: Options) {
                   onNone: () => "MCP server process exited",
                   onSome: (code) => `MCP server process exited with code ${code}`,
                 })
+                // A silent exit is not a configuration error: the process died before it could write
+                // anything, which is what an allocation failure during startup looks like. Naming the
+                // absence keeps the exit code from being read as the whole story.
                 const output = stderr.trim()
-                transport.onerror?.(new Error(output ? `${exited}: ${output}` : exited))
+                transport.onerror?.(new Error(output ? `${exited}: ${output}` : `${exited} without writing to stderr`))
                 yield* Effect.promise(close)
               }
               transport.onclose?.()

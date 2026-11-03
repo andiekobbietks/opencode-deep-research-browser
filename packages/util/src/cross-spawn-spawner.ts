@@ -21,6 +21,21 @@ import { filesystem, path } from "./effect/app-node-platform.js"
 
 const toError = (err: unknown): Error => (err instanceof globalThis.Error ? err : new globalThis.Error(String(err)))
 
+// `SystemErrorTag` is a closed union, so an exhausted machine has no tag of its own and lands on
+// `Unknown` beside a misspelled command. The description is what separates them for a reader: the
+// two codes below mean the OS could not reserve the resources for a new process, which is fixed by
+// closing applications or raising the page file, not by editing the server command.
+export const describeSpawnError = (err: NodeJS.ErrnoException): string | undefined => {
+  switch (err.code) {
+    case "EAGAIN":
+      return "the operating system could not create the process: out of memory or process limit reached"
+    case "ENOMEM":
+      return "the operating system could not allocate memory for the process"
+    default:
+      return undefined
+  }
+}
+
 const toTag = (err: NodeJS.ErrnoException): PlatformError.SystemErrorTag => {
   switch (err.code) {
     case "ENOENT":
@@ -80,6 +95,7 @@ const toPlatformError = (
     module: "ChildProcess",
     method,
     pathOrDescriptor: cmd,
+    description: describeSpawnError(err),
     syscall: err.syscall,
     cause: err,
   })
