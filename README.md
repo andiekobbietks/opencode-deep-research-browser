@@ -12,6 +12,35 @@
 > [!NOTE]
 > **Independent fork notice:** This repository is an independently maintained fork of [OpenCode](https://github.com/anomalyco/opencode), maintained by [AndieKobbieTech™](https://github.com/andiekobbietks) as part of the wider Andrea Kwabena Technologies engineering ecosystem. It is not an official OpenCode project, is not produced by Anomaly, and is not endorsed by or affiliated with the upstream OpenCode team. OpenCode and related upstream marks belong to their respective owners. This fork does not claim ownership of the upstream project, its name, logo, code, or trademarks.
 
+
+## Deep Research fork focus (embedded browser / standalone)
+
+### Why this fork was forked (this copy)
+This fork (`andiekobbietks/opencode`, fork of `anomalyco/opencode`) is also being used as a base for a **Deep Research embedded browser** experiment: keep the OpenCode browser/tooling model, but make a standalone Deep Research browser/runtime path that can be evolved separately.
+
+Related Deep Research SDK work: `https://github.com/andiekobbietks/deep-research-sdk` (provider-agnostic Deep Research SDK/primer, SwitchBoardUI, ChatGPT web-runtime adapter docs).
+
+### How it works (measured from this repo)
+- **OpenCode desktop/browser pane is Electron + Chromium (WebContents/CDP)**.
+  - Evidence: `packages/gui-plugins/src/browser/chromium.ts` imports `electron` (`BrowserWindow`, `WebContents`) and `devtools-protocol`, and implements browser control (tabs/navigation/snapshot/input/capture/etc.).
+  - Related files: `packages/gui-plugins/src/browser/profile/chromium.ts`, `packages/gui-plugins/src/browser/profile/chromium.test.ts`.
+- **Agent control surface**: the embedded browser is exposed as OpenCode browser tools (`tools.browser.*`) in the OpenCode runtime (open/list/focus/close tab, navigate, snapshot, click/fill, evaluate, screenshot, console/network, etc.).
+- **Desktop app code** lives in `packages/app/` (desktop/browser UI/tests) and desktop build/release files (`nix/desktop.nix`, `.github/release/*desktop*`).
+
+### What it takes to make this work standalone (Deep Research browser)
+1. **Fork/clone source** (this repo) and keep upstream attribution/license.
+2. **Install toolchain/deps** (Node/Bun + Electron/desktop build deps; platform packaging tools).
+3. **Extract or run the browser pane path** (`packages/gui-plugins/src/browser/*` + required app/runtime glue) as its own Deep Research desktop app.
+4. **Keep tool parity**: preserve browser tool actions (tab control, snapshot refs, input, eval, console/network, capture) and session isolation.
+5. **Add Deep Research layer**: connect to Deep Research SDK flows (preflight/routing/evidence/audit) instead of generic coding-agent only UI.
+6. **Build/package** for Windows (exe/installer) and test.
+
+### Practical size/cost (rough estimate)
+- Fork/extract + deps + Electron desktop build artifacts: **~2–6+ GB** disk (rough estimate).
+- Measured local constraint at time of writing: C: had ~0.99 GB free, so full local standalone build was not feasible on this machine.
+
+### Status
+Fork exists and this README documents the direction. Standalone Deep Research Electron/Chromium extraction/build is **not completed** in this environment.
 ## Why this fork exists
 
 This fork provides a controlled development and integration surface for exploring how an extensible coding agent can support the wider AndieKobbieTech™ ecosystem. The aim is not to recreate or claim the upstream OpenCode product. It is to maintain a usable upstream-derived foundation, evaluate integrations, and develop agent-assisted engineering workflows while keeping project-specific tools modular and independently governed.
