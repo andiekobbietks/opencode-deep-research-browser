@@ -33,6 +33,14 @@ ol li{margin:4px 0}
 .shot figcaption{font-size:13px;color:var(--mu);margin-top:6px}
 video{width:100%;height:auto;border-radius:8px;border:1px solid var(--bd);background:#000;display:block}
 .vid h3{margin-bottom:2px}
+.narr{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.narr button{padding:6px 12px;font-size:12px}
+.narr .state{font-size:12px;color:var(--mu)}
+.card.playing{outline:2px solid var(--hd);outline-offset:2px;box-shadow:0 0 0 4px rgba(251,253,10,.12)}
+#playerbar{position:sticky;bottom:0;z-index:8;margin-top:16px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#playerbar strong{font-size:13px}
+#playerbar .meta{font-size:12px;color:var(--mu);flex:1;min-width:180px}
+#playerbar button{padding:6px 12px;font-size:12px}
 .badge{display:inline-block;background:var(--bt);color:var(--bx);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle}
 .sw{height:64px;border-radius:10px;border:1px solid var(--bd);cursor:pointer;display:flex;align-items:flex-end;padding:6px;font-size:12px;font-weight:700}
 .t{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--bd);padding:5px 0}
@@ -56,6 +64,7 @@ code{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding
       <p class="mu">A standalone desktop browser built from OpenCode&rsquo;s embedded browser pane &mdash; full-window pane, persistent profile, real BDD scenario videos, CI builds for Windows and Linux.</p>
       <div class="row">
         <button onclick="document.querySelector('#videos').scrollIntoView({behavior:'smooth'})">Watch the 13 scenarios</button>
+        <button onclick="(function(){var c=document.querySelector('[data-narration]'); if(c){c.querySelector('.narr-btn').click();}})()">Listen to the walkthrough</button>
         <button onclick="document.querySelector('#build').scrollIntoView({behavior:'smooth'})">Get the build</button>
       </div>
     </div>
@@ -63,6 +72,8 @@ code{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding
 
   <h2 id="how">How to use</h2>
   <div class="card"><ol>
+    <li><b>Listen</b>: press <b>Listen</b> on any screenshot or scenario to hear a premium voice-over that explains what is on screen.</li>
+    <li><b>Follow</b>: the active card is highlighted and the sticky player shows what is playing, so eyes and ears stay on the same item.</li>
     <li><b>Watch</b>: each scenario video starts with an intro card saying what is about to happen, then the real actions with captions.</li>
     <li><b>Copy facts</b>: any line in <b>At a glance</b> keeps the same wording everywhere.</li>
     <li><b>Colour</b>: click a swatch or ramp stop to copy its hex.</li>
@@ -82,18 +93,48 @@ code{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding
 
   <h2 id="shots">Screenshots</h2>
   <p class="mu">Baseline pane surfaces (fixture captures 01&ndash;06) and the real Electron window on Ubuntu (07), followed sequentially.</p>
-  <div class="grid g2">
-    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/01-pane-default-alpha.png" alt="Browser pane, default Alpha tab"><figcaption>01 &mdash; Default pane (Alpha tab)</figcaption></figure>
-    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/02-pane-tab-beta.png" alt="Browser pane after switching to the Beta tab"><figcaption>02 &mdash; Tab switch (Beta)</figcaption></figure>
-    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/03-pane-history-seeded.png" alt="Browser pane with seeded history"><figcaption>03 &mdash; History seeded</figcaption></figure>
-    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/04-pane-popover-covered.png" alt="Browser pane covered by a popover"><figcaption>04 &mdash; Popover over page</figcaption></figure>
-    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/05-pane-picker-active.png" alt="Browser pane with element picker active"><figcaption>05 &mdash; Picker active</figcaption></figure>
-    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/06-pane-empty-unmounted.png" alt="Empty, unmounted browser pane state"><figcaption>06 &mdash; Empty / unmounted pane</figcaption></figure>
-    <figure class="shot card"><img loading="lazy" src="docs/screenshots/app/01-linux-app-default.png" alt="Real Electron app window on Ubuntu with the browser pane full-window"><figcaption>07 &mdash; Ubuntu: real app window, first boot</figcaption></figure>
+  <p class="mu">Click <b>Listen</b> on any screenshot to hear what it shows.</p>
+  <div class="grid g2" id="shots-grid">
+    <figure class="shot card" data-narration="docs/narration/shot-01-pane-default-alpha.mp3" data-narration-title="Screenshot 1: Default pane (Alpha tab)">
+      <img loading="lazy" src="docs/screenshots/pane/01-pane-default-alpha.png" alt="Browser pane, default Alpha tab">
+      <figcaption>01 &mdash; Default pane (Alpha tab)</figcaption>
+      <div class="narr"><button type="button" class="narr-btn">Listen</button><span class="state">Voice-over ready</span></div>
+    </figure>
+    <figure class="shot card" data-narration="docs/narration/shot-02-pane-tab-beta.mp3" data-narration-title="Screenshot 2: Tab switch (Beta)">
+      <img loading="lazy" src="docs/screenshots/pane/02-pane-tab-beta.png" alt="Browser pane after switching to the Beta tab">
+      <figcaption>02 &mdash; Tab switch (Beta)</figcaption>
+      <div class="narr"><button type="button" class="narr-btn">Listen</button><span class="state">Voice-over ready</span></div>
+    </figure>
+    <figure class="shot card" data-narration="docs/narration/shot-03-pane-history-seeded.mp3" data-narration-title="Screenshot 3: History seeded">
+      <img loading="lazy" src="docs/screenshots/pane/03-pane-history-seeded.png" alt="Browser pane with seeded history">
+      <figcaption>03 &mdash; History seeded</figcaption>
+      <div class="narr"><button type="button" class="narr-btn">Listen</button><span class="state">Voice-over ready</span></div>
+    </figure>
+    <figure class="shot card" data-narration="docs/narration/shot-04-pane-popover-covered.mp3" data-narration-title="Screenshot 4: Popover over page">
+      <img loading="lazy" src="docs/screenshots/pane/04-pane-popover-covered.png" alt="Browser pane covered by a popover">
+      <figcaption>04 &mdash; Popover over page</figcaption>
+      <div class="narr"><button type="button" class="narr-btn">Listen</button><span class="state">Voice-over ready</span></div>
+    </figure>
+    <figure class="shot card" data-narration="docs/narration/shot-05-pane-picker-active.mp3" data-narration-title="Screenshot 5: Picker active">
+      <img loading="lazy" src="docs/screenshots/pane/05-pane-picker-active.png" alt="Browser pane with element picker active">
+      <figcaption>05 &mdash; Picker active</figcaption>
+      <div class="narr"><button type="button" class="narr-btn">Listen</button><span class="state">Voice-over ready</span></div>
+    </figure>
+    <figure class="shot card" data-narration="docs/narration/shot-06-pane-empty-unmounted.mp3" data-narration-title="Screenshot 6: Empty / unmounted pane">
+      <img loading="lazy" src="docs/screenshots/pane/06-pane-empty-unmounted.png" alt="Empty, unmounted browser pane state">
+      <figcaption>06 &mdash; Empty / unmounted pane</figcaption>
+      <div class="narr"><button type="button" class="narr-btn">Listen</button><span class="state">Voice-over ready</span></div>
+    </figure>
+    <figure class="shot card" data-narration="docs/narration/shot-07-linux-app-default.mp3" data-narration-title="Screenshot 7: Real app window, first boot">
+      <img loading="lazy" src="docs/screenshots/app/01-linux-app-default.png" alt="Real Electron app window on Ubuntu with the browser pane full-window">
+      <figcaption>07 &mdash; Ubuntu: real app window, first boot</figcaption>
+      <div class="narr"><button type="button" class="narr-btn">Listen</button><span class="state">Voice-over ready</span></div>
+    </figure>
   </div>
 
   <h2 id="videos">Scenario videos</h2>
   <p class="mu">Executable BDD scenarios run against the real app (Ubuntu/Xvfb). Every clip opens with an intro card, then shows the actions with high-contrast captions and a coloured box on the target. Loopback test pages only &mdash; no internet needed.</p>
+  <p class="mu">Click <b>Listen</b> to hear a premium voice-over explanation for each scenario. The active card is highlighted so your eyes and ears follow the same item.</p>
   <div class="grid g2" id="vids"></div>
 
   <h2 id="works">How it works</h2>
@@ -125,6 +166,12 @@ code{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding
     <div class="t"><span>SDK</span><div><a href="https://github.com/andiekobbietks/deep-research-sdk">github.com/andiekobbietks/deep-research-sdk</a></div></div>
   </div>
 
+  <div id="playerbar" aria-label="Narration player">
+    <strong>Voice-over</strong>
+    <span class="meta" id="player-meta">Select “Listen” on any screenshot or scenario.</span>
+    <button type="button" id="player-toggle" disabled>Play</button>
+    <button type="button" id="player-stop" disabled>Stop</button>
+  </div>
   <div id="toast" aria-live="polite"></div>
 </main>
 <script>
@@ -209,10 +256,103 @@ const SLUGS = {
   "13": "13-close-tabs-down-to-the-empty-state",
 };
 const vids = document.getElementById("vids");
+const narration = new Audio();
+narration.preload = "none";
+let activeCard = null;
+const playerMeta = document.getElementById("player-meta");
+const playerToggle = document.getElementById("player-toggle");
+const playerStop = document.getElementById("player-stop");
+
+function setActiveCard(card, title) {
+  if (activeCard && activeCard !== card) {
+    activeCard.classList.remove("playing");
+    const oldBtn = activeCard.querySelector(".narr-btn");
+    const oldState = activeCard.querySelector(".state");
+    if (oldBtn) oldBtn.textContent = "Listen";
+    if (oldState) oldState.textContent = "Voice-over ready";
+  }
+  activeCard = card;
+  if (card) {
+    card.classList.add("playing");
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  if (title) playerMeta.textContent = title;
+  playerToggle.disabled = !card;
+  playerStop.disabled = !card;
+}
+
+async function playNarration(card) {
+  const src = card.dataset.narration;
+  const title = card.dataset.narrationTitle || "Narration";
+  if (!src) return;
+  if (activeCard === card && !narration.paused) {
+    narration.pause();
+    playerToggle.textContent = "Play";
+    const btn = card.querySelector(".narr-btn");
+    const state = card.querySelector(".state");
+    if (btn) btn.textContent = "Listen";
+    if (state) state.textContent = "Paused";
+    toast.textContent = `Paused: ${title}`;
+    return;
+  }
+  if (activeCard !== card || narration.src !== new URL(src, location.href).href) {
+    narration.src = src;
+  }
+  setActiveCard(card, title);
+  try {
+    await narration.play();
+    playerToggle.textContent = "Pause";
+    const btn = card.querySelector(".narr-btn");
+    const state = card.querySelector(".state");
+    if (btn) btn.textContent = "Pause";
+    if (state) state.textContent = "Playing...";
+    toast.textContent = `Playing: ${title}`;
+  } catch (e) {
+    toast.textContent = "Audio could not play. Check the MP3 file path.";
+  }
+}
+
+narration.addEventListener("ended", () => {
+  playerToggle.textContent = "Play";
+  if (activeCard) {
+    const btn = activeCard.querySelector(".narr-btn");
+    const state = activeCard.querySelector(".state");
+    if (btn) btn.textContent = "Listen";
+    if (state) state.textContent = "Finished";
+  }
+  toast.textContent = "Narration finished.";
+});
+narration.addEventListener("pause", () => {
+  if (narration.ended) return;
+  playerToggle.textContent = "Play";
+});
+narration.addEventListener("play", () => { playerToggle.textContent = "Pause"; });
+
+playerToggle.addEventListener("click", () => { if (activeCard) playNarration(activeCard); });
+playerStop.addEventListener("click", () => {
+  narration.pause();
+  narration.currentTime = 0;
+  if (activeCard) {
+    const btn = activeCard.querySelector(".narr-btn");
+    const state = activeCard.querySelector(".state");
+    if (btn) btn.textContent = "Listen";
+    if (state) state.textContent = "Stopped";
+  }
+  playerToggle.textContent = "Play";
+  toast.textContent = "Narration stopped.";
+});
+
+for (const card of document.querySelectorAll("[data-narration]")) {
+  const btn = card.querySelector(".narr-btn");
+  if (btn) btn.addEventListener("click", () => playNarration(card));
+}
+
 for (const [num, name, dur] of VIDEOS) {
   const slug = SLUGS[num];
   const card = document.createElement("div");
   card.className = "card vid";
+  card.dataset.narration = `docs/narration/${slug}.mp3`;
+  card.dataset.narrationTitle = `Scenario ${num}: ${name}`;
   const h = document.createElement("h3");
   h.textContent = `${num}. ${name}`;
   const badge = document.createElement("span");
@@ -225,7 +365,18 @@ for (const [num, name, dur] of VIDEOS) {
   video.poster = `docs/screenshots/scenarios/${slug}.png`;
   video.src = `docs/screenshots/scenarios/${slug}.webm`;
   video.setAttribute("aria-label", `${name} scenario video`);
-  card.append(h, video);
+  const narr = document.createElement("div");
+  narr.className = "narr";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "narr-btn";
+  btn.textContent = "Listen";
+  btn.addEventListener("click", () => playNarration(card));
+  const state = document.createElement("span");
+  state.className = "state";
+  state.textContent = "Voice-over ready";
+  narr.append(btn, state);
+  card.append(h, video, narr);
   vids.appendChild(card);
 }
 </script>
