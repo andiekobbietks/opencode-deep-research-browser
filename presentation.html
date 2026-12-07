@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deep Research Browser — presentation</title>
+<meta name="description" content="Deep Research Browser: a standalone desktop browser pane with persistent profile, BDD scenario videos and CI builds for Windows and Linux.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141212;--tx:#fff;--mu:#b9b4b2;--card:#1d1a1a;--bd:#3a3535;--hd:#FBFD0A;--bt:#FBFD0A;--bx:#040303}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff;--tx:#141212;--mu:#5d5755;--card:#f4efee;--bd:#d9d1cf;--hd:#BC0C07;--bt:#141212;--bx:#fff}}
+:root[data-theme="light"]{--bg:#fff;--tx:#141212;--mu:#5d5755;--card:#f4efee;--bd:#d9d1cf;--hd:#BC0C07;--bt:#141212;--bx:#fff}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Montserrat,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;gap:6px;overflow-x:auto;padding:8px 16px;align-items:center}
+nav a{white-space:nowrap;color:var(--tx);text-decoration:none;padding:4px 12px;border-radius:99px;border:1px solid var(--bd);font-size:13px}
+main{max-width:980px;margin:auto;padding:16px 20px 60px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;margin:.3em 0}
+h1{font-size:48px;line-height:1.05}h2{color:var(--hd);font-size:34px;margin-top:2.2rem}h3{font-size:22px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+small,.mu{color:var(--mu)}
+button{font:inherit;background:var(--bt);color:var(--bx);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero img{width:min(420px,100%);height:auto;border-radius:8px;border:1px solid var(--bd)}
+pre{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;overflow-x:auto;font-size:12px;margin:0 0 8px}
+ol li{margin:4px 0}
+#toast{position:sticky;bottom:8px;font-size:13px;color:var(--mu);min-height:20px}
+.shot img{width:100%;height:auto;border-radius:8px;border:1px solid var(--bd);display:block}
+.shot figcaption{font-size:13px;color:var(--mu);margin-top:6px}
+video{width:100%;height:auto;border-radius:8px;border:1px solid var(--bd);background:#000;display:block}
+.vid h3{margin-bottom:2px}
+.badge{display:inline-block;background:var(--bt);color:var(--bx);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle}
+.sw{height:64px;border-radius:10px;border:1px solid var(--bd);cursor:pointer;display:flex;align-items:flex-end;padding:6px;font-size:12px;font-weight:700}
+.t{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--bd);padding:5px 0}
+.t span{min-width:120px;font-size:12px;color:var(--mu)}
+a{color:var(--hd)}
+code{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:1px 6px;font-size:13px}
+.ramp{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:4px 0 12px}
+.ramp div{height:36px;border-radius:5px;cursor:pointer;font-size:10px;padding:2px 3px;display:flex;align-items:flex-end;color:#141212;font-weight:700}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#how">How to use</a><a href="#shots">Screenshots</a><a href="#videos">Scenario videos</a><a href="#works">How it works</a><a href="#colour">Colour</a><a href="#build">Build</a>
+  <button id="th" style="margin-left:auto" aria-label="Toggle theme">Light or dark</button>
+</nav>
+<main>
+  <div class="hero">
+    <img src="docs/screenshots/app/01-linux-app-default.png" alt="Deep Research Browser opening straight into the full-window browser pane with a New tab and address bar">
+    <div>
+      <h1>Deep Research<br>Browser</h1>
+      <p class="mu">A standalone desktop browser built from OpenCode&rsquo;s embedded browser pane &mdash; full-window pane, persistent profile, real BDD scenario videos, CI builds for Windows and Linux.</p>
+      <div class="row">
+        <button onclick="document.querySelector('#videos').scrollIntoView({behavior:'smooth'})">Watch the 13 scenarios</button>
+        <button onclick="document.querySelector('#build').scrollIntoView({behavior:'smooth'})">Get the build</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="how">How to use</h2>
+  <div class="card"><ol>
+    <li><b>Watch</b>: each scenario video starts with an intro card saying what is about to happen, then the real actions with captions.</li>
+    <li><b>Copy facts</b>: any line in <b>At a glance</b> keeps the same wording everywhere.</li>
+    <li><b>Colour</b>: click a swatch or ramp stop to copy its hex.</li>
+    <li><b>Tokens</b>: copy <code>tokens.css</code> into any page to re-skin it like this one.</li>
+    <li><b>Build</b>: download the CI artifact or run the workflow yourself &mdash; see <b>Build</b> below.</li>
+  </ol></div>
+
+  <h2>At a glance</h2>
+  <div class="card">
+    <div class="t"><span>Product</span><div>Deep Research Browser &mdash; standalone Electron desktop app (Windows build, Ubuntu/Linux capture)</div></div>
+    <div class="t"><span>Pane</span><div>OpenCode browser pane as the full-window surface: tabs, address bar, back/forward/reload, zoom, element picker</div></div>
+    <div class="t"><span>Profile</span><div>Persistent partition <code>persist:deep-research-browser</code> &mdash; logins and cookies survive restarts</div></div>
+    <div class="t"><span>Fallback</span><div>Real-Chrome browse relay at <code>http://127.0.0.1:19999</code> when a site needs a logged-in profile (Electron cannot run the extension&rsquo;s <code>chrome.debugger</code>)</div></div>
+    <div class="t"><span>Tests</span><div>13 BDD scenarios, all passing on Ubuntu CI (run 47784132163) &mdash; feature file in <code>packages/desktop/scripts/scenarios/browser-pane.feature</code></div></div>
+    <div class="t"><span>Fix inside</span><div>First-boot activation race: early <code>rpc.unavailable</code> retried for 120s instead of permanently disabling the pane</div></div>
+  </div>
+
+  <h2 id="shots">Screenshots</h2>
+  <p class="mu">Baseline pane surfaces (fixture captures 01&ndash;06) and the real Electron window on Ubuntu (07), followed sequentially.</p>
+  <div class="grid g2">
+    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/01-pane-default-alpha.png" alt="Browser pane, default Alpha tab"><figcaption>01 &mdash; Default pane (Alpha tab)</figcaption></figure>
+    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/02-pane-tab-beta.png" alt="Browser pane after switching to the Beta tab"><figcaption>02 &mdash; Tab switch (Beta)</figcaption></figure>
+    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/03-pane-history-seeded.png" alt="Browser pane with seeded history"><figcaption>03 &mdash; History seeded</figcaption></figure>
+    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/04-pane-popover-covered.png" alt="Browser pane covered by a popover"><figcaption>04 &mdash; Popover over page</figcaption></figure>
+    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/05-pane-picker-active.png" alt="Browser pane with element picker active"><figcaption>05 &mdash; Picker active</figcaption></figure>
+    <figure class="shot card"><img loading="lazy" src="docs/screenshots/pane/06-pane-empty-unmounted.png" alt="Empty, unmounted browser pane state"><figcaption>06 &mdash; Empty / unmounted pane</figcaption></figure>
+    <figure class="shot card"><img loading="lazy" src="docs/screenshots/app/01-linux-app-default.png" alt="Real Electron app window on Ubuntu with the browser pane full-window"><figcaption>07 &mdash; Ubuntu: real app window, first boot</figcaption></figure>
+  </div>
+
+  <h2 id="videos">Scenario videos</h2>
+  <p class="mu">Executable BDD scenarios run against the real app (Ubuntu/Xvfb). Every clip opens with an intro card, then shows the actions with high-contrast captions and a coloured box on the target. Loopback test pages only &mdash; no internet needed.</p>
+  <div class="grid g2" id="vids"></div>
+
+  <h2 id="works">How it works</h2>
+  <div class="card"><ol>
+    <li><b>Boot</b>: the app starts, skips onboarding, and routes straight to a session &mdash; the pane only attaches inside a mounted session.</li>
+    <li><b>Attach</b>: the browser extension registers its pane with the desktop over IPC; the pane attaches to the local sidecar over RPC (<code>experimental.browser</code>).</li>
+    <li><b>First state</b>: the desktop&rsquo;s first tab inventory lands, the side region opens, and the pane auto-opens a blank tab with the address field focused.</li>
+    <li><b>Race guard</b>: on a fresh profile the server&rsquo;s plugins activate asynchronously. An attach that lands before activation gets <code>rpc.unavailable</code>; the pane retries it for 120s instead of giving up permanently.</li>
+    <li><b>Profile</b>: every page shares the <code>persist:deep-research-browser</code> partition, so ChatGPT and other logins persist across restarts.</li>
+    <li><b>Fallback</b>: if a site misbehaves in the embedded pane, drive a real Chrome profile through the standalone browse relay instead.</li>
+  </ol>
+  <small>Design record: <code>packages/deep-research-browser-pane/DESKTOP-COMPOSITION.md</code> and <code>BROWSE-FALLBACK.md</code> in the repository.</small></div>
+
+  <h2 id="colour">Colour</h2>
+  <p class="mu">Click any swatch to copy its hex.</p>
+  <div class="grid" id="core"></div>
+  <h3>Yellow ramp</h3>
+  <div class="ramp" id="rp"></div>
+  <h3>tokens.css</h3>
+  <pre id="css"></pre>
+  <button id="cpc">Copy tokens.css</button>
+
+  <h2 id="build">Build</h2>
+  <div class="card">
+    <div class="t"><span>Windows</span><div>Workflow <code>deep-research-browser-desktop-windows</code> &mdash; artifact <code>deep-research-browser-desktop-windows</code> (installer + zip)</div></div>
+    <div class="t"><span>Ubuntu</span><div>Same workflow: typecheck, Xvfb screenshots, and the BDD scenario job with annotated WebMs</div></div>
+    <div class="t"><span>Local</span><div>Needs a few GB free for Electron deps + packaging; on tight disks use CI artifacts</div></div>
+    <div class="t"><span>Source</span><div><a href="https://github.com/andiekobbietks/opencode-deep-research-browser">github.com/andiekobbietks/opencode-deep-research-browser</a></div></div>
+    <div class="t"><span>SDK</span><div><a href="https://github.com/andiekobbietks/deep-research-sdk">github.com/andiekobbietks/deep-research-sdk</a></div></div>
+  </div>
+
+  <div id="toast" aria-live="polite"></div>
+</main>
+<script>
+const root = document.documentElement;
+const th = document.getElementById("th");
+th.addEventListener("click", () => {
+  const dark = root.dataset.theme !== "dark" && getComputedStyle(root).getPropertyValue("--bg").trim() === "#141212";
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("drb-theme", root.dataset.theme); } catch {}
+});
+try {
+  const saved = localStorage.getItem("drb-theme");
+  if (saved) root.dataset.theme = saved;
+} catch {}
+
+const toast = document.getElementById("toast");
+async function copyText(text, what) {
+  try { await navigator.clipboard.writeText(text); } catch {}
+  toast.textContent = `Copied ${what}`;
+}
+
+const COLORS = [
+  ["Background", "#141212"], ["Card", "#1d1a1a"], ["Border", "#3a3535"],
+  ["Accent yellow", "#FBFD0A"], ["Text on accent", "#040303"], ["Muted", "#b9b4b2"],
+];
+const core = document.getElementById("core");
+for (const [name, hex] of COLORS) {
+  const el = document.createElement("button");
+  el.className = "sw";
+  el.style.background = hex;
+  el.style.color = hex === "#FBFD0A" ? "#141212" : "#fff";
+  el.textContent = `${name} ${hex}`;
+  el.addEventListener("click", () => copyText(hex, hex));
+  core.appendChild(el);
+}
+const ramp = document.getElementById("rp");
+for (const [label, hex] of [["50", "#FEFCE8"], ["100", "#FEF9C3"], ["200", "#FEF08A"], ["300", "#FDE047"], ["400", "#FBFD0A"], ["500", "#EAB308"]]) {
+  const stop = document.createElement("div");
+  stop.style.background = hex;
+  stop.textContent = `${label} ${hex}`;
+  stop.title = `Copy ${hex}`;
+  stop.addEventListener("click", () => copyText(hex, hex));
+  ramp.appendChild(stop);
+}
+const TOKENS = `:root{
+  --bg:#141212; --tx:#fff; --mu:#b9b4b2; --card:#1d1a1a; --bd:#3a3535;
+  --hd:#FBFD0A; --bt:#FBFD0A; --bx:#040303;
+  --font-display:"Anton",Impact,sans-serif;
+  --font-body:"Montserrat",system-ui,sans-serif;
+}`;
+document.getElementById("css").textContent = TOKENS;
+document.getElementById("cpc").addEventListener("click", () => copyText(TOKENS, "tokens.css"));
+
+const VIDEOS = [
+  ["01", "First boot opens the browser pane full-window", "5.2s"],
+  ["02", "Navigate to the hello page from the address bar", "4.2s"],
+  ["03", "The native page view renders the hello page", "2.8s"],
+  ["04", "Follow the in-page link to the second page", "4.2s"],
+  ["05", "Go back to the hello page", "3.4s"],
+  ["06", "Go forward to the second page", "3.4s"],
+  ["07", "Reload re-requests the page from the server", "4.2s"],
+  ["08", "Open a second tab", "4.0s"],
+  ["09", "Navigate the second tab to the hello page", "3.6s"],
+  ["10", "Switch back to the first tab", "3.4s"],
+  ["11", "Zoom in and reset zoom", "5.8s"],
+  ["12", "Pick an element on the page", "5.6s"],
+  ["13", "Close tabs down to the empty state", "5.4s"],
+];
+const SLUGS = {
+  "01": "01-first-boot-opens-the-browser-pane-full-window",
+  "02": "02-navigate-to-the-hello-page-from-the-address-bar",
+  "03": "03-the-native-page-view-renders-the-hello-page",
+  "04": "04-follow-the-in-page-link-to-the-second-page",
+  "05": "05-go-back-to-the-hello-page",
+  "06": "06-go-forward-to-the-second-page",
+  "07": "07-reload-re-requests-the-page-from-the-server",
+  "08": "08-open-a-second-tab",
+  "09": "09-navigate-the-second-tab-to-the-hello-page",
+  "10": "10-switch-back-to-the-first-tab",
+  "11": "11-zoom-in-and-reset-zoom",
+  "12": "12-pick-an-element-on-the-page",
+  "13": "13-close-tabs-down-to-the-empty-state",
+};
+const vids = document.getElementById("vids");
+for (const [num, name, dur] of VIDEOS) {
+  const slug = SLUGS[num];
+  const card = document.createElement("div");
+  card.className = "card vid";
+  const h = document.createElement("h3");
+  h.textContent = `${num}. ${name}`;
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = dur;
+  h.appendChild(badge);
+  const video = document.createElement("video");
+  video.controls = true;
+  video.preload = "none";
+  video.poster = `docs/screenshots/scenarios/${slug}.png`;
+  video.src = `docs/screenshots/scenarios/${slug}.webm`;
+  video.setAttribute("aria-label", `${name} scenario video`);
+  card.append(h, video);
+  vids.appendChild(card);
+}
+</script>
+</body>
+</html>
