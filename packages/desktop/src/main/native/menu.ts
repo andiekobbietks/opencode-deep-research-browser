@@ -49,6 +49,7 @@ export function refreshMenu() {
   if (installed) createMenu(installed)
 }
 
+/** Rebuilds an installed menu after its contributions changed. */
 export function createMenu(deps: Deps) {
   installed = deps
 
