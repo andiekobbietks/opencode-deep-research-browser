@@ -256,127 +256,26 @@ const SLUGS = {
   "13": "13-close-tabs-down-to-the-empty-state",
 };
 const vids = document.getElementById("vids");
-const narration = new Audio();
-narration.preload = "none";
-let activeCard = null;
-const playerMeta = document.getElementById("player-meta");
-const playerToggle = document.getElementById("player-toggle");
-const playerStop = document.getElementById("player-stop");
-
-function setActiveCard(card, title) {
-  if (activeCard && activeCard !== card) {
-    activeCard.classList.remove("playing");
-    const oldBtn = activeCard.querySelector(".narr-btn");
-    const oldState = activeCard.querySelector(".state");
-    if (oldBtn) oldBtn.textContent = "Listen";
-    if (oldState) oldState.textContent = "Voice-over ready";
-  }
-  activeCard = card;
-  if (card) {
-    card.classList.add("playing");
-    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-  if (title) playerMeta.textContent = title;
-  playerToggle.disabled = !card;
-  playerStop.disabled = !card;
-}
-
-async function playNarration(card) {
-  const src = card.dataset.narration;
-  const title = card.dataset.narrationTitle || "Narration";
-  if (!src) return;
-  if (activeCard === card && !narration.paused) {
-    narration.pause();
-    playerToggle.textContent = "Play";
-    const btn = card.querySelector(".narr-btn");
-    const state = card.querySelector(".state");
-    if (btn) btn.textContent = "Listen";
-    if (state) state.textContent = "Paused";
-    toast.textContent = `Paused: ${title}`;
-    return;
-  }
-  if (activeCard !== card || narration.src !== new URL(src, location.href).href) {
-    narration.src = src;
-  }
-  setActiveCard(card, title);
-  try {
-    await narration.play();
-    playerToggle.textContent = "Pause";
-    const btn = card.querySelector(".narr-btn");
-    const state = card.querySelector(".state");
-    if (btn) btn.textContent = "Pause";
-    if (state) state.textContent = "Playing...";
-    toast.textContent = `Playing: ${title}`;
-  } catch (e) {
-    toast.textContent = "Audio could not play. Check the MP3 file path.";
-  }
-}
-
-narration.addEventListener("ended", () => {
-  playerToggle.textContent = "Play";
-  if (activeCard) {
-    const btn = activeCard.querySelector(".narr-btn");
-    const state = activeCard.querySelector(".state");
-    if (btn) btn.textContent = "Listen";
-    if (state) state.textContent = "Finished";
-  }
-  toast.textContent = "Narration finished.";
-});
-narration.addEventListener("pause", () => {
-  if (narration.ended) return;
-  playerToggle.textContent = "Play";
-});
-narration.addEventListener("play", () => { playerToggle.textContent = "Pause"; });
-
-playerToggle.addEventListener("click", () => { if (activeCard) playNarration(activeCard); });
-playerStop.addEventListener("click", () => {
-  narration.pause();
-  narration.currentTime = 0;
-  if (activeCard) {
-    const btn = activeCard.querySelector(".narr-btn");
-    const state = activeCard.querySelector(".state");
-    if (btn) btn.textContent = "Listen";
-    if (state) state.textContent = "Stopped";
-  }
-  playerToggle.textContent = "Play";
-  toast.textContent = "Narration stopped.";
-});
-
-for (const card of document.querySelectorAll("[data-narration]")) {
-  const btn = card.querySelector(".narr-btn");
-  if (btn) btn.addEventListener("click", () => playNarration(card));
-}
-
 for (const [num, name, dur] of VIDEOS) {
   const slug = SLUGS[num];
   const card = document.createElement("div");
   card.className = "card vid";
-  card.dataset.narration = `docs/narration/${slug}.mp3`;
-  card.dataset.narrationTitle = `Scenario ${num}: ${name}`;
   const h = document.createElement("h3");
   h.textContent = `${num}. ${name}`;
   const badge = document.createElement("span");
   badge.className = "badge";
-  badge.textContent = dur;
+  badge.textContent = `${dur} video + voice-over`;
   h.appendChild(badge);
   const video = document.createElement("video");
   video.controls = true;
   video.preload = "none";
   video.poster = `docs/screenshots/scenarios/${slug}.png`;
-  video.src = `docs/screenshots/scenarios/${slug}.webm`;
-  video.setAttribute("aria-label", `${name} scenario video`);
-  const narr = document.createElement("div");
-  narr.className = "narr";
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "narr-btn";
-  btn.textContent = "Listen";
-  btn.addEventListener("click", () => playNarration(card));
-  const state = document.createElement("span");
-  state.className = "state";
-  state.textContent = "Voice-over ready";
-  narr.append(btn, state);
-  card.append(h, video, narr);
+  video.src = `docs/narrated/${slug}.webm`;
+  video.setAttribute("aria-label", `${name} narrated scenario video`);
+  const note = document.createElement("div");
+  note.className = "narr";
+  note.innerHTML = '<span class="state">Press play for integrated voice-over.</span>';
+  card.append(h, video, note);
   vids.appendChild(card);
 }
 </script>
