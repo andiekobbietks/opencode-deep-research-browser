@@ -1,3 +1,11 @@
+# OpenCode Deep Research Browser
+
+This repository is `andiekobbietks/opencode-deep-research-browser`, a fork of [anomalyco/opencode](https://github.com/anomalyco/opencode) for a Deep Research embedded browser experiment based on OpenCode (Electron and Chromium WebContents) with SDK-focused tooling. Related project: [andiekobbietks/deep-research-sdk](https://github.com/andiekobbietks/deep-research-sdk).
+
+This fork is not built by the OpenCode team and is not affiliated with OpenCode or Anomaly. The upstream README is preserved below for reference. Fork changes live on this branch; see the commit history for what has diverged.
+
+---
+
 <p align="center">
   <a href="https://opencode.ai">
     <picture>
